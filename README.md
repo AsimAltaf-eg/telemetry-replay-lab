@@ -17,3 +17,23 @@ The receiver accepts concurrent TCP clients on port 9000. Its HTTP endpoint on p
 
 Requirements: Go 1.24+, `make`, and `curl`.
 
+Terminal 1:
+
+```sh
+make check
+make run
+```
+
+Terminal 2:
+
+```sh
+make demo
+go run ./cmd/replay -speed 4 -jitter-ms 20 -drop 0.05
+```
+
+Inspect metrics directly:
+
+```sh
+curl -s http://127.0.0.1:8080/metrics
+```
+
