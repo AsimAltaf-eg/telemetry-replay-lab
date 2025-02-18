@@ -37,3 +37,20 @@ Inspect metrics directly:
 curl -s http://127.0.0.1:8080/metrics
 ```
 
+## Capture format
+
+Each line contains a source, a monotonically increasing sequence, a millisecond offset from playback start, and arbitrary JSON data:
+
+```json
+{"source":"edge-pk-01","seq":1,"offset_ms":0,"data":{"rtt_ms":12.4}}
+```
+
+The replayer replaces the capture offset with a fresh `sent_at` timestamp on the wire. That separates deliberate playback timing from measured network/processing latency.
+
+## Engineering choices
+
+- Newline-delimited JSON keeps captures inspectable and language-neutral.
+- Scanner input is capped at 1 MiB per event to bound memory use.
+- Only the latest latency measurements are retained; counters remain cumulative.
+- TCP provides ordered delivery per connection, while sequence tracking still detects source-side gaps, reconnect duplication, and intentional loss injection.
+
