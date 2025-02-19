@@ -54,3 +54,4 @@ The replayer replaces the capture offset with a fresh `sent_at` timestamp on the
 - Only the latest latency measurements are retained; counters remain cumulative.
 - TCP provides ordered delivery per connection, while sequence tracking still detects source-side gaps, reconnect duplication, and intentional loss injection.
 
+For production use, add TLS/mTLS and export the snapshot as Prometheus metrics. The core replay semantics and sequence analysis remain the same.
