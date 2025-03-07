@@ -10,3 +10,9 @@ run:
 replay:
 	go run ./cmd/replay
 
+demo:
+	./scripts/demo.sh
+
+test:
+	go test -race ./...
+
