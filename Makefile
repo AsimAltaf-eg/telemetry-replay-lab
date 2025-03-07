@@ -4,3 +4,9 @@ build:
 	go build -o bin/telemetryd ./cmd/telemetryd
 	go build -o bin/replay ./cmd/replay
 
+run:
+	go run ./cmd/telemetryd
+
+replay:
+	go run ./cmd/replay
+
