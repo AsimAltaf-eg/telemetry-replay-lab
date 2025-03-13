@@ -1,3 +1,4 @@
+// Section: core logic
 .PHONY: build run replay demo test check clean
 
 build:
