@@ -1,4 +1,6 @@
-// Section: core logic
+"""
+Enhanced Makefile module.
+"""
 .PHONY: build run replay demo test check clean
 
 build:
