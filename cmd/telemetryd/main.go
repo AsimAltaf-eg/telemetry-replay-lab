@@ -41,3 +41,33 @@ func main() {
 	}
 }
 
+func accept(listener net.Listener, tracker *telemetry.Tracker, rejected *atomic.Uint64) {
+	for {
+		conn, err := listener.Accept()
+		if err != nil {
+			slog.Error("accept", "error", err)
+			return
+		}
+		go handle(conn, tracker, rejected)
+	}
+}
+
+func handle(conn net.Conn, tracker *telemetry.Tracker, rejected *atomic.Uint64) {
+	defer conn.Close()
+	remote := conn.RemoteAddr().String()
+	scanner := bufio.NewScanner(conn)
+	buffer := make([]byte, 64*1024)
+	scanner.Buffer(buffer, 1<<20)
+	for scanner.Scan() {
+		var event telemetry.Event
+		if err := json.Unmarshal(scanner.Bytes(), &event); err != nil || event.Source == "" || event.Seq == 0 || event.SentAt.IsZero() {
+			rejected.Add(1)
+			continue
+		}
+		tracker.Observe(event, time.Now().UTC())
+	}
+	if err := scanner.Err(); err != nil {
+		slog.Warn("connection ended", "remote", remote, "error", err)
+	}
+}
+
