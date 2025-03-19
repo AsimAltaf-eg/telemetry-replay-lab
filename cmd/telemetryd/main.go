@@ -71,3 +71,7 @@ func handle(conn net.Conn, tracker *telemetry.Tracker, rejected *atomic.Uint64) 
 	}
 }
 
+func writeJSON(w http.ResponseWriter, value any) {
+	w.Header().Set("Content-Type", "application/json")
+	_ = json.NewEncoder(w).Encode(value)
+}
