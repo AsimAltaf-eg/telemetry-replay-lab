@@ -64,3 +64,31 @@ func main() {
 	fmt.Printf("replayed %d records to %s\n", len(records), *addr)
 }
 
+func load(path string) ([]record, error) {
+	file, err := os.Open(path)
+	if err != nil {
+		return nil, err
+	}
+	defer file.Close()
+	var out []record
+	scanner := bufio.NewScanner(file)
+	line := 0
+	for scanner.Scan() {
+		line++
+		var item record
+		if err := json.Unmarshal(scanner.Bytes(), &item); err != nil {
+			return nil, fmt.Errorf("line %d: %w", line, err)
+		}
+		if item.Source == "" || item.Seq == 0 {
+			return nil, fmt.Errorf("line %d: source and positive seq are required", line)
+		}
+		out = append(out, item)
+	}
+	if err := scanner.Err(); err != nil {
+		return nil, err
+	}
+	if len(out) == 0 {
+		return nil, fmt.Errorf("capture is empty")
+	}
+	return out, nil
+}
