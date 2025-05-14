@@ -1,6 +1,3 @@
-"""
-Enhanced demo module.
-"""
 #!/usr/bin/env sh
 set -eu
 
