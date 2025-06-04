@@ -1,4 +1,3 @@
-// Section: core logic
 #!/usr/bin/env sh
 set -eu
 
