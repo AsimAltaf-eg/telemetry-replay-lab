@@ -75,25 +75,3 @@ func (t *Tracker) Observe(event Event, receivedAt time.Time) {
 	}
 }
 
-func (t *Tracker) Snapshot() map[string]SourceStats {
-	t.mu.RLock()
-	defer t.mu.RUnlock()
-	out := make(map[string]SourceStats, len(t.sources))
-	for name, state := range t.sources {
-		stats := state.stats
-		values := append([]float64(nil), state.latencies...)
-		sort.Float64s(values)
-		if len(values) > 0 {
-			stats.P50MS = percentile(values, 0.50)
-			stats.P95MS = percentile(values, 0.95)
-			stats.MaxMS = values[len(values)-1]
-		}
-		out[name] = stats
-	}
-	return out
-}
-
-func percentile(sorted []float64, fraction float64) float64 {
-	index := int(float64(len(sorted)-1) * fraction)
-	return sorted[index]
-}
