@@ -1,4 +1,3 @@
-// Section: core logic
 package telemetry
 
 import (
@@ -98,3 +97,5 @@ func percentile(sorted []float64, fraction float64) float64 {
 	index := int(float64(len(sorted)-1) * fraction)
 	return sorted[index]
 }
+
+# Log: telemetry.go loaded

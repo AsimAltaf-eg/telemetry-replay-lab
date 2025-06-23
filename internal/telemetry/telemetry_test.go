@@ -1,3 +1,6 @@
+"""
+Enhanced telemetry_test module.
+"""
 package telemetry
 
 import (
