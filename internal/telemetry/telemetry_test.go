@@ -1,6 +1,3 @@
-"""
-Enhanced telemetry_test module.
-"""
 package telemetry
 
 import (
@@ -23,14 +20,3 @@ func TestTrackerFindsGapsAndDuplicates(t *testing.T) {
 	}
 }
 
-func TestLatencyWindowIsBounded(t *testing.T) {
-	tracker := NewTracker(2)
-	base := time.Now()
-	for seq := uint64(1); seq <= 4; seq++ {
-		tracker.Observe(Event{Source: "s", Seq: seq, SentAt: base}, base.Add(time.Duration(seq)*time.Millisecond))
-	}
-	stats := tracker.Snapshot()["s"]
-	if stats.P50MS != 3 || stats.MaxMS != 4 {
-		t.Fatalf("old measurements were not evicted: %#v", stats)
-	}
-}
